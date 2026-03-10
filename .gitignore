@@ -1,0 +1,40 @@
+# Environment files
+.env
+.env.*
+!.env.example
+!backend/.env.example
+frontend/.env*
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.python-version
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+venv/
+.venv/
+backend/venv/
+
+# Backend runtime data
+backend/uploads/
+backend/chroma_db/
+backend/meetings_data/
+backend/voice_profiles/
+backend/*.log
+
+# Frontend
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.turbo/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

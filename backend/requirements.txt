@@ -1,0 +1,47 @@
+# ============================================================
+# AI Meeting Intelligence Platform — Python Dependencies
+# ============================================================
+# Install all with:
+#   pip install -r requirements.txt
+#
+# NOTE: PyTorch (for Whisper + BGE) requires ~4GB download.
+# For GPU support, see: https://pytorch.org/get-started/locally/
+# ============================================================
+
+# ── Web Framework ──────────────────────────────────────────
+fastapi==0.111.0           # FastAPI web framework
+uvicorn[standard]==0.29.0  # ASGI server to run FastAPI
+python-multipart==0.0.9    # Required for file uploads in FastAPI
+
+# ── AI Models ──────────────────────────────────────────────
+openai-whisper>=20250625  # Whisper speech-to-text model
+torch==2.10.0              # Tested with current backend environment
+torchaudio==2.10.0         # Tested with current backend environment
+
+# ── Speaker Diarization ────────────────────────────────────
+pyannote.audio==3.1.1      # Speaker diarization
+# Note: Requires HuggingFace token — see README
+
+# ── Embeddings ─────────────────────────────────────────────
+sentence-transformers==3.0.1  # BGE embeddings model
+numpy>=1.24.0,<2.0.0          # Chroma 0.5.0 breaks with NumPy 2.x
+
+# ── Vector Database ────────────────────────────────────────
+chromadb==0.5.0            # Chroma vector database
+
+# ── LLM (Optional — if using OpenAI instead of Ollama) ─────
+openai==1.30.0             # OpenAI API client (optional)
+# Ollama is accessed via HTTP requests (no package needed)
+
+# ── Audio Processing ───────────────────────────────────────
+librosa==0.10.1            # Audio analysis for voice features
+soundfile==0.12.1          # Audio file reading/writing
+
+# ── Voice Recognition (Optional) ──────────────────────────
+# speechbrain==0.5.16      # Better voice embeddings (optional, large)
+
+# ── Utilities ──────────────────────────────────────────────
+requests==2.31.0           # HTTP client (for Ollama API calls)
+pydantic==2.7.0            # Data validation (used by FastAPI models)
+python-dotenv==1.0.1       # Load .env environment variables
+aiofiles==23.2.1           # Async file operations
